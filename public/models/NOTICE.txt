@@ -1,0 +1,5 @@
+DeepCubeA 3x3: original official checkpoint, MIT, Forest Agostinelli et al.
+AlphaCube 3x3: original official small checkpoint, MIT, Kyo Takano.
+2x2: separately trained method adaptations, 20,000 updates, seed 20261205.
+All four are float32 ONNX exports, without additional training or quantization.
+See repository README.md for training details and browser search differences.

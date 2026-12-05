@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+__pycache__/
+vendor/
+bin/
+*.log
+*.pid
+tunnel_known_hosts
