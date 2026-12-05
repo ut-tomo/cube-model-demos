@@ -1,0 +1,5 @@
+{
+  "base": "http://127.0.0.1:4174/cube-model-demos/",
+  "tests": "2 models × 2 sizes: model load, manual turns, solve, next, playback, random20, independent rendered-state solved check, invalid input, mobile",
+  "errors": []
+}

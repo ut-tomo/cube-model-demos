@@ -6,3 +6,7 @@ bin/
 *.log
 *.pid
 tunnel_known_hosts
+
+dist/
+browser-results/
+public-results/

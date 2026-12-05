@@ -1,6 +1,6 @@
 # Cube model demos
 
-Two minimal interfaces, served by one bounded Python inference service:
+Two minimal interfaces with **browser-only neural inference** (ONNX Runtime Web):
 
 - `/deepcubea/`: DeepCubeA, 2×2 and 3×3
 - `/alphacube/`: AlphaCube, 2×2 and 3×3
@@ -9,21 +9,35 @@ Controls: size selector, random-move shuffle (not uniform random-state sampling)
 18 move buttons, notation entry, solve, play/pause, next step, reset, copy scramble.
 Solving only computes a solution; playback applies it explicitly.
 
-## Run
+## Run the browser demos
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+Open http://127.0.0.1:4173/cube-model-demos/deepcubea/ or
+http://127.0.0.1:4173/cube-model-demos/alphacube/.
+No Python process is required for the public demos. See **Browser-only deployment**
+below for search settings, exported checkpoints and public URLs.
+
+## Optional Python reference service
+
+For training or reference inference only:
 
 ```sh
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-npm ci
-npm run build
+git clone --depth 1 https://github.com/forestagostinelli/DeepCubeA.git vendor/DeepCubeA
 .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8765
 ```
 
-The initial checkout includes `vendor/DeepCubeA` (official upstream clone).
-Restore it with `git clone --depth 1 https://github.com/forestagostinelli/DeepCubeA.git vendor/DeepCubeA` if absent.
-AlphaCube downloads the `small` checkpoint on first use. No OS/scheduler configs modified.
+AlphaCube downloads the official `small` checkpoint on first Python use.
+No OS/scheduler configs modified. The public browser demos use the exported
+weights in docs/models, not this API.
 
-## What is actually running
+## Python reference implementation (not the public browser search)
 
 ### 3×3
 
@@ -157,3 +171,20 @@ The first Solve loads the selected model (26–59 MB).
 Public pages:
 https://ut-tomo.github.io/cube-model-demos/deepcubea/
 https://ut-tomo.github.io/cube-model-demos/alphacube/
+
+### Rendered-browser validation (2026-12-05)
+
+Real Linux Chromium rendered both model pages at 1000×1000 and mobile-width
+390×844. For both 2×2 and 3×3, notation input → Solve → Next → Play completed
+with the **renderer's current KPattern** verified solved, including separate
+20-random-move shuffles. Invalid input was rejected and no page errors occurred.
+A playback timing bug found by these tests was fixed: counters and history now
+advance only after the rotation is committed, with stale animation cancellation.
+Example browser CPU random-20 solve times were DeepCubeA 31.55s/5.66s and
+AlphaCube 11.54s/3.80s (3×3/2×2); these are functional examples, not benchmarks.
+The original macOS account remains background-only; the application no longer
+relies on launching a browser or keeping the Python server running on that account.
+
+Public HTTPS browser smoke also passed for both models and both sizes, including
+manual buttons, neural inference, playback and the rendered solved-state check.
+Machine-readable summaries are in `validation/`.

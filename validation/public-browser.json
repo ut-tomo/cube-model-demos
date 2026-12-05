@@ -1,0 +1,30 @@
+{
+  "base": "https://ut-tomo.github.io/cube-model-demos/",
+  "rows": [
+    {
+      "kind": "deepcubea",
+      "size": 3,
+      "status": "3 moves · 0.20 s",
+      "solved": true
+    },
+    {
+      "kind": "deepcubea",
+      "size": 2,
+      "status": "3 moves · 0.17 s · 2×2 trained",
+      "solved": true
+    },
+    {
+      "kind": "alphacube",
+      "size": 3,
+      "status": "3 moves · 0.18 s",
+      "solved": true
+    },
+    {
+      "kind": "alphacube",
+      "size": 2,
+      "status": "3 moves · 0.18 s · 2×2 trained",
+      "solved": true
+    }
+  ],
+  "errors": []
+}
