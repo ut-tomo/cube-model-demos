@@ -4,9 +4,9 @@ import './style.css';
 const $=s=>document.querySelector(s);
 const kind=location.pathname.includes('alphacube')?'alphacube':'deepcubea';
 $('#title').textContent=kind==='alphacube'?'AlphaCube':'DeepCubeA';document.title=$('#title').textContent;
-$('#other').textContent=kind==='alphacube'?'DeepCubeA ↗':'AlphaCube ↗';$('#other').href=kind==='alphacube'?`${import.meta.env.BASE_URL}deepcubea/`:`${import.meta.env.BASE_URL}alphacube/`;
+$('#other').textContent=kind==='alphacube'?'DeepCubeA':'AlphaCube';$('#other').href=kind==='alphacube'?`${import.meta.env.BASE_URL}deepcubea/`:`${import.meta.env.BASE_URL}alphacube/`;
 let size=3, history=[], solution=[],cursor=0,version=0,busy=false,playing=false,animating=false;
-const player=new TwistyPlayer({puzzle:'3x3x3',alg:'',background:'none',controlPanel:'none',hintFacelets:'floating',cameraLatitude:27,cameraLongitude:30,tempoScale:2});
+const player=new TwistyPlayer({puzzle:'3x3x3',alg:'',background:'none',controlPanel:'none',visualization:'PG3D',hintFacelets:'none',cameraLatitude:27,cameraLongitude:30,tempoScale:2});
 $('#cube').append(player);
 function sync(){player.pause();player.experimentalSetupAlg=history.join(' ');player.alg='';$('#history').textContent=history.join(' ')||'Solved';}
 function invalidate(){version++;playing=false;solution=[];cursor=0;$('#playback').hidden=true;$('#solution').textContent='';$('#status').textContent='Ready';$('#play').textContent='▶ Play';}
